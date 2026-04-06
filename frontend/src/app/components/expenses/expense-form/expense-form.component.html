@@ -1,0 +1,68 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">{{ isEdit ? 'Edit Expense' : 'New Expense' }}</h4>
+  <a routerLink="/expenses" class="btn btn-outline-secondary btn-sm">Back</a>
+</div>
+
+<div *ngIf="error" class="alert alert-danger alert-dismissible">
+  {{ error }}
+  <button type="button" class="btn-close" (click)="error = null"></button>
+</div>
+
+<div class="card p-4" style="max-width: 600px;">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="mb-3">
+      <label class="form-label">Title <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" formControlName="title"
+             [class.is-invalid]="isInvalid('title')">
+      <div class="invalid-feedback">Title is required.</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Amount (€) <span class="text-danger">*</span></label>
+      <input type="number" step="0.01" class="form-control" formControlName="amount"
+             [class.is-invalid]="isInvalid('amount')">
+      <div class="invalid-feedback">Enter a valid amount greater than zero.</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Date <span class="text-danger">*</span></label>
+      <input type="date" class="form-control" formControlName="expenseDate"
+             [class.is-invalid]="isInvalid('expenseDate')">
+      <div class="invalid-feedback">Date is required.</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Category <span class="text-danger">*</span></label>
+      <select class="form-select" formControlName="categoryId"
+              [class.is-invalid]="isInvalid('categoryId')">
+        <option [value]="null">Select a category</option>
+        <option *ngFor="let c of categories" [value]="c.id">{{ c.name }}</option>
+      </select>
+      <div class="invalid-feedback">Category is required.</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Payment method</label>
+      <input type="text" class="form-control" formControlName="paymentMethod"
+             placeholder="e.g. Carta, Contanti, Bonifico">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <input type="text" class="form-control" formControlName="description">
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label">Notes</label>
+      <textarea class="form-control" formControlName="notes" rows="2"></textarea>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-dark" [disabled]="submitting">
+        {{ isEdit ? 'Save changes' : 'Add expense' }}
+      </button>
+      <a routerLink="/expenses" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
